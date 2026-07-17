@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brújula Vocacional — Agus</title>
+<style>
+  :root{
+    --bg:#eef0f3;
+    --paper:#ffffff;
+    --ink:#12151a;
+    --muted:#5b6270;
+    --teal:#0f2540;
+    --teal-dark:#0a1826;
+    --terracotta:#ff5a2b;
+    --terracotta-light:#ffe4d8;
+    --line:#dfe2e8;
+    --done:#12a37c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+  }
+  .sans{font-family:inherit;}
+  header.hero{
+    background:linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, #142d4d 100%);
+    color:#f6f7f9;
+    padding:52px 24px 68px;
+    text-align:center;
+    position:relative;
+  }
+  header.hero h1{
+    font-size:2.5rem;
+    font-weight:800;
+    margin:0 0 10px;
+    letter-spacing:-0.5px;
+    text-transform:uppercase;
+  }
+  header.hero p{
+    font-family:inherit;
+    max-width:620px;
+    margin:0 auto;
+    opacity:0.85;
+    font-size:1.02rem;
+    font-weight:400;
+  }
+  .wrap{
+    max-width:820px;
+    margin:-36px auto 60px;
+    padding:0 20px;
+  }
+  .progress-card{
+    background:var(--paper);
+    border-radius:10px;
+    padding:22px 26px;
+    box-shadow:0 10px 34px rgba(15,25,40,0.12);
+    font-family:inherit;
+  }
+  .progress-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:10px;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .progress-top strong{font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; font-weight:800; color:var(--teal-dark);}
+  .progress-pct{color:var(--terracotta); font-weight:800; font-size:1.4rem;}
+  .bar-outer{
+    background:var(--line);
+    border-radius:4px;
+    height:12px;
+    overflow:hidden;
+  }
+  .bar-inner{
+    background:linear-gradient(90deg, var(--terracotta), #ff8a4d);
+    height:100%;
+    width:0%;
+    border-radius:4px;
+    transition:width 0.4s ease;
+  }
+  nav.toc{
+    margin-top:16px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  nav.toc a{
+    font-size:0.78rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    text-decoration:none;
+    color:var(--teal-dark);
+    background:var(--terracotta-light);
+    padding:7px 13px;
+    border-radius:4px;
+  }
+  nav.toc a:hover{background:#ffd1b8;}
+
+  section.module{
+    background:var(--paper);
+    border-radius:10px;
+    margin-top:28px;
+    padding:32px 32px 28px;
+    box-shadow:0 6px 24px rgba(15,25,40,0.08);
+    border:1px solid var(--line);
+    border-left:4px solid var(--terracotta);
+  }
+  .module-tag{
+    font-family:inherit;
+    display:inline-block;
+    background:var(--teal-dark);
+    color:#fff;
+    font-size:0.72rem;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding:5px 12px;
+    border-radius:4px;
+    margin-bottom:12px;
+  }
+  section.module h2{
+    margin:0 0 8px;
+    color:var(--teal-dark);
+    font-size:1.6rem;
+    font-weight:800;
+    letter-spacing:-0.3px;
+  }
+  .module-intro{
+    color:var(--muted);
+    font-size:0.98rem;
+    margin-bottom:18px;
+  }
+  h3.sub{
+    font-family:inherit;
+    font-size:0.85rem;
+    font-weight:800;
+    color:var(--terracotta);
+    margin:24px 0 10px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  ul.questions{
+    padding-left:0;
+    list-style:none;
+    margin:0 0 6px;
+  }
+  ul.questions li{
+    padding:10px 14px;
+    border-left:3px solid var(--terracotta-light);
+    margin-bottom:8px;
+    background:#fbf8f4;
+    border-radius:0 8px 8px 0;
+  }
+  .route-card{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    background:#fdfcfa;
+  }
+  .route-card strong{color:var(--teal-dark); font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+  .route-card p{margin:6px 0 0; font-size:0.95rem;}
+  .ikigai-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:10px 0 4px;
+  }
+  @media (max-width:600px){ .ikigai-grid{grid-template-columns:1fr;} }
+  .ikigai-box{
+    border-radius:10px;
+    padding:14px;
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  .ikigai-box h4{margin:0 0 6px; font-size:0.95rem;}
+  .ikigai-box textarea{
+    width:100%;
+    min-height:70px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:8px;
+    font-family:inherit;
+    font-size:0.88rem;
+    resize:vertical;
+  }
+  .box-love{background:#fdeee7;}
+  .box-good{background:#e8f2ee;}
+  .box-needs{background:#eef1f8;}
+  .box-paid{background:#fbf3dc;}
+
+  .checklist{
+    list-style:none;
+    padding:0;
+    margin:8px 0 0;
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  .checklist li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:0.95rem;
+  }
+  .checklist li:last-child{border-bottom:none;}
+  .checklist input[type=checkbox]{
+    margin-top:3px;
+    width:18px;
+    height:18px;
+    accent-color:var(--done);
+    flex-shrink:0;
+  }
+  .checklist label.checked-text{text-decoration:line-through; color:var(--muted);}
+
+  .link-field{
+    margin-top:16px;
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    font-family:inherit;
+  }
+  .link-field input[type=text]{
+    flex:1;
+    min-width:200px;
+    padding:10px 12px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    font-size:0.9rem;
+    font-family:inherit;
+  }
+  .link-field button, .link-field a.btn{
+    padding:10px 18px;
+    border-radius:6px;
+    border:none;
+    background:var(--teal-dark);
+    color:#fff;
+    font-size:0.82rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+  }
+  .link-field button:hover, .link-field a.btn:hover{opacity:0.88;}
+  .link-field button.secondary{background:var(--terracotta);}
+  .link-note{font-size:0.8rem; color:var(--muted); margin-top:6px; font-family:inherit;}
+
+  .callout{
+    background:var(--terracotta-light);
+    border-left:4px solid var(--terracotta);
+    border-radius:6px;
+    padding:14px 16px;
+    font-size:0.92rem;
+    margin:16px 0;
+    font-family:inherit;
+  }
+
+  textarea#summary-box{
+    width:100%;
+    min-height:160px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:12px;
+    font-family:'SFMono-Regular', Consolas, Menlo, monospace;
+    font-size:0.82rem;
+    margin-top:10px;
+    background:#f7f8fa;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 20px 60px;
+    color:var(--muted);
+    font-size:0.85rem;
+    font-family:inherit;
+  }
+  .reset-btn{
+    background:none;
+    border:1px solid var(--line);
+    color:var(--muted);
+    padding:7px 16px;
+    border-radius:6px;
+    font-size:0.78rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    cursor:pointer;
+  }
+  @media print{
+    header.hero{background:var(--teal-dark) !important;}
+    nav.toc, .link-field button, .reset-btn{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>🧭 Brújula Vocacional</h1>
+  <p>Un proceso paso a paso para volver a encontrar el camino — hecho a tu medida, Agus. No hay que completarlo en un día: es un mapa, no una carrera.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="progress-card">
+    <div class="progress-top">
+      <strong class="sans">Tu progreso</strong>
+      <span class="progress-pct sans" id="pctText">0%</span>
+    </div>
+    <div class="bar-outer"><div class="bar-inner" id="barInner"></div></div>
+    <nav class="toc">
+      <a href="#m1">1. Quién sos hoy</a>
+      <a href="#m2">2. Tu Ikigai</a>
+      <a href="#cta-agenda">→ Agendar con Cande</a>
+      <a href="#m3">3. El mercado hoy</a>
+      <a href="#m4">4. Gaps y plan</a>
+      <a href="#m5">5. Seguimiento</a>
+    </nav>
+  </div>
+
+  <!-- MODULE 1 -->
+  <section class="module" id="m1">
+    <span class="module-tag sans">Módulo 1</span>
+    <h2>Quién sos hoy: desgranar habilidades e intereses</h2>
+    <p class="module-intro">Antes de pensar "qué trabajo", hay que entender qué tenés para ofrecer y qué te mueve. Esto no se resuelve pensando — se resuelve escribiendo. Elegí un Google Doc y escribí ahí, sin editar, sin buscar la respuesta correcta.</p>
+
+    <h3 class="sub">Preguntas para escribir en tu documento</h3>
+    <ul class="questions">
+      <li>Repasá los últimos 5-6 años, rol por rol (Caja de Jubilaciones, hostels, cerros de esquí, free tours, stand up). Para cada uno: ¿qué momento te dejó con más energía? ¿cuál te vació?</li>
+      <li>Cuando la gente te elogia — turistas, compañeros de trabajo, público de stand up — ¿qué es lo que más se repite?</li>
+      <li>¿En qué momentos de un free tour sentís que "estás en tu salsa" total, sin esfuerzo?</li>
+      <li>¿Qué tareas evitás o postergás aunque tengas tiempo libre?</li>
+      <li>Si tuvieras que enseñarle algo a un desconocido en 10 minutos y dejarlo impactado, ¿qué elegirías enseñar?</li>
+      <li>¿Qué te gustaría que la gente diga de vos, profesionalmente, en 5 años?</li>
+      <li>De lo que aprendiste en Derecho y en la Caja de Jubilaciones, ¿qué seguís usando hoy, aunque sea de forma indirecta (análisis, redacción, resolución de conflictos)?</li>
+    </ul>
+
+    <h3 class="sub">Inventario rápido (marcá lo que aplica, después ampliás en el doc)</h3>
+    <ul class="checklist" data-group="m1">
+      <li><input type="checkbox" id="m1-skill1"><label for="m1-skill1">Habilidades duras: Derecho, sistemas previsionales/jubilaciones, redacción técnica</label></li>
+      <li><input type="checkbox" id="m1-skill2"><label for="m1-skill2">Idiomas: ¿cuáles hablás y en qué nivel? (anotalo en el doc)</label></li>
+      <li><input type="checkbox" id="m1-skill3"><label for="m1-skill3">Oratoria y storytelling en vivo (free tours, stand up)</label></li>
+      <li><input type="checkbox" id="m1-skill4"><label for="m1-skill4">Improvisación y manejo de imprevistos frente a público</label></li>
+      <li><input type="checkbox" id="m1-skill5"><label for="m1-skill5">Gestión de grupos y atención al cliente cara a cara</label></li>
+      <li><input type="checkbox" id="m1-skill6"><label for="m1-skill6">Adaptabilidad (mudanzas, trabajos y culturas distintas)</label></li>
+      <li><input type="checkbox" id="m1-skill7"><label for="m1-skill7">Empatía y lectura rápida de personas desconocidas</label></li>
+      <li><input type="checkbox" id="m1-skill8"><label for="m1-skill8">Disciplina personal (sostener rutinas sin estructura externa)</label></li>
+    </ul>
+
+    <h3 class="sub">Actividades</h3>
+    <ul class="checklist" data-group="m1b">
+      <li><input type="checkbox" id="m1-act1"><label for="m1-act1">Escribí la línea de tiempo completa 2018–2026, rol por rol, con lo que aprendiste en cada uno</label></li>
+      <li><input type="checkbox" id="m1-act2"><label for="m1-act2">Le preguntaste a 3 personas que te conocen bien: "¿en qué me ves bueno?"</label></li>
+      <li><input type="checkbox" id="m1-act3"><label for="m1-act3">Completaste el ejercicio de energía vs. agotamiento por rol</label></li>
+    </ul>
+
+    <div class="link-field">
+      <input type="text" id="doc-m1" placeholder="Pegá aquí el link a tu Google Doc de este módulo">
+      <button onclick="saveLink('doc-m1')">Guardar</button>
+      <a class="btn secondary" id="open-m1" href="#" target="_blank">Abrir doc</a>
+    </div>
+    <p class="link-note">Tip: creá un Google Doc nuevo llamado "Módulo 1 — Quién soy hoy" y pegá el link acá para tenerlo siempre a mano.</p>
+  </section>
+
+  <!-- MODULE 2 -->
+  <section class="module" id="m2">
+    <span class="module-tag sans">Módulo 2</span>
+    <h2>Tu Ikigai</h2>
+    <p class="module-intro">El Ikigai cruza cuatro preguntas. La zona donde las cuatro se superponen suele señalar un camino con sentido, no solo un trabajo. Completá cada cuadro con al menos 5 ítems (podés usar lo que salió en el Módulo 1).</p>
+
+    <div class="ikigai-grid">
+      <div class="ikigai-box box-love">
+        <h4>❤️ Lo que amás</h4>
+        <textarea id="ik-love" placeholder="Ej: conectar con desconocidos, contar historias, hacer reír, viajar sin rumbo fijo..."></textarea>
+      </div>
+      <div class="ikigai-box box-good">
+        <h4>💪 En lo que sos bueno</h4>
+        <textarea id="ik-good" placeholder="Ej: oratoria, derecho, improvisación, idiomas, análisis normativo..."></textarea>
+      </div>
+      <div class="ikigai-box box-needs">
+        <h4>🌍 Lo que el mundo necesita</h4>
+        <textarea id="ik-needs" placeholder="Ej: gente que simplifique temas complejos, experiencias auténticas, comunicadores digitales..."></textarea>
+      </div>
+      <div class="ikigai-box box-paid">
+        <h4>💶 Por lo que te pueden pagar</h4>
+        <textarea id="ik-paid" placeholder="Ej: capacitación corporativa, customer success, consultoría legal, contenido..."></textarea>
+      </div>
+    </div>
+    <p class="link-note sans">Lo que escribís acá se guarda automáticamente en este navegador.</p>
+
+    <h3 class="sub">Actividades</h3>
+    <ul class="checklist" data-group="m2">
+      <li><input type="checkbox" id="m2-act1"><label for="m2-act1">Completé los 4 cuadros con al menos 5 ítems cada uno</label></li>
+      <li><input type="checkbox" id="m2-act2"><label for="m2-act2">Marqué en el doc los ítems que se repiten entre dos o más cuadros</label></li>
+      <li><input type="checkbox" id="m2-act3"><label for="m2-act3">Escribí 3 posibles "zonas de Ikigai" (frases cortas que combinen las intersecciones)</label></li>
+    </ul>
+
+    <div class="link-field">
+      <input type="text" id="doc-m2" placeholder="Pegá aquí el link a tu Google Doc o Form de este módulo">
+      <button onclick="saveLink('doc-m2')">Guardar</button>
+      <a class="btn secondary" id="open-m2" href="#" target="_blank">Abrir doc</a>
+    </div>
+  </section>
+
+  <!-- CTA: agendar con Cande -->
+  <section class="module" id="cta-agenda" style="border-left-color:var(--done); text-align:center;">
+    <span class="module-tag sans" style="background:var(--done);">Siguiente paso</span>
+    <h2>Hasta acá, es tuyo. Lo que sigue, lo vemos juntos.</h2>
+    <p class="module-intro">Una vez que termines el Módulo 2 (Ikigai), frená ahí. Los Módulos 3, 4 y 5 — cómo calzás en el mercado, tus gaps y el plan de acción — los trabajamos en una sesión en vivo, para pensarlos con tu Ikigai fresco y sin asumir nada de tu situación (ciudad, plata, tiempo) que pueda haber cambiado.</p>
+    <div class="link-field" style="justify-content:center;">
+      <a class="btn" href="https://calendar.app.google/tE74fJRogFE8qwQ17" target="_blank">Agendar sesión con Cande</a>
+    </div>
+  </section>
+
+  <!-- MODULE 3 -->
+  <section class="module" id="m3">
+    <span class="module-tag sans">Módulo 3 · en la sesión con Cande</span>
+    <h2>Cómo calzás en el mercado digital de hoy</h2>
+    <p class="module-intro">Tu combinación (abogado + especialista en sistemas previsionales + comunicador entrenado en vivo + nómade con disciplina) es rara y valiosa. Estas son rutas de partida para pensar juntos en la sesión — no asumen que sigas en una ciudad puntual, porque eso todavía está abierto.</p>
+
+    <div class="route-card">
+      <strong>1. Roles remotos en travel-tech</strong>
+      <p>Empresas como GetYourGuide, Booking.com o Tiqets (con hubs fuertes en Ámsterdam, pero con equipos remotos e híbridos en otras ciudades también) buscan perfiles de Customer Experience, Community, Partner Ops o Content. Valoran exactamente lo que ya hacés cara a cara con turistas — pero digitalizado. Si te quedás en Ámsterdam es una ventaja extra; si no, el rol sigue siendo válido.</p>
+    </div>
+    <div class="route-card">
+      <strong>2. Capacitación corporativa / facilitación</strong>
+      <p>Empresas pagan bien por gente que sepa entrenar oratoria, storytelling o manejo de imprevistos frente a grupos. Stand up + free tours son un currículum de facilitación que casi nadie más tiene.</p>
+    </div>
+    <div class="route-card">
+      <strong>3. Creador de contenido / economía de creador</strong>
+      <p>Storytelling de viajes o humor aplicado a temas serios (derecho, jubilaciones, vida nómade) tiene audiencia. Un canal, newsletter o curso corto propio es un activo que se construye remoto y queda como propiedad tuya.</p>
+    </div>
+    <div class="route-card">
+      <strong>4. Legal-tech / consultoría previsional remota</strong>
+      <p>Tu expertise real en sistemas de jubilaciones es un nicho poco común. Consultoría puntual, redacción de contenido legal-educativo o soporte a fintechs de pensiones son caminos posibles sin volver a la oficina.</p>
+    </div>
+    <div class="route-card">
+      <strong>5. Coaching de oratoria y comunicación</strong>
+      <p>Sesiones 1:1 o grupales de public speaking, combinando la técnica del derecho (argumentar) con la del stand up (timing, conexión con la sala). Plataformas de coaching/tutoría permiten empezar remoto y sin estructura.</p>
+    </div>
+    <div class="route-card">
+      <strong>6. Customer Success / Account Management en SaaS</strong>
+      <p>Estos roles buscan gente que "conecte con desconocidos rápido y genere confianza" — tu trabajo diario en los tours. Es una de las puertas de entrada más rápidas al mundo remoto/tech sin requerir background técnico.</p>
+    </div>
+    <div class="route-card">
+      <strong>7. Ventas consultivas remotas (SDR / AE)</strong>
+      <p>Desparpajo de stand up + capacidad analítica de abogado = buen perfil para ventas donde hay que pensar rápido y no sonar a guión.</p>
+    </div>
+
+    <div class="callout">Cómo validar esto sin quedarte solo en la teoría: buscá en LinkedIn a 15 personas con una reconversión parecida (de perfil legal o turismo a un rol digital) y mirá qué camino siguieron. Después, pedí 3-5 "cafés virtuales" de 20 minutos con gente que hoy esté en alguno de estos roles.</div>
+
+    <h3 class="sub">Actividades</h3>
+    <ul class="checklist" data-group="m3">
+      <li><input type="checkbox" id="m3-act1"><label for="m3-act1">Busqué en LinkedIn 15 perfiles con reconversión similar</label></li>
+      <li><input type="checkbox" id="m3-act2"><label for="m3-act2">Elegí las 2-3 rutas que más resuenan con mi Ikigai</label></li>
+      <li><input type="checkbox" id="m3-act3"><label for="m3-act3">Agendé o hice al menos 3 entrevistas informativas</label></li>
+      <li><input type="checkbox" id="m3-act4"><label for="m3-act4">Anoté en el doc qué palabras clave usan esos roles en sus títulos y descripciones</label></li>
+    </ul>
+
+    <div class="link-field">
+      <input type="text" id="doc-m3" placeholder="Pegá aquí el link a tu Google Doc o Sheet de este módulo">
+      <button onclick="saveLink('doc-m3')">Guardar</button>
+      <a class="btn secondary" id="open-m3" href="#" target="_blank">Abrir doc</a>
+    </div>
+  </section>
+
+  <!-- MODULE 4 -->
+  <section class="module" id="m4">
+    <span class="module-tag sans">Módulo 4 · en la sesión con Cande</span>
+    <h2>Gaps y plan de acción</h2>
+    <p class="module-intro">Una vez elegidas 1-2 rutas del Módulo 3, esto es lo concreto para cerrar la distancia entre donde estás y donde querés estar.</p>
+
+    <h3 class="sub">CV</h3>
+    <ul class="checklist" data-group="m4a">
+      <li><input type="checkbox" id="m4-cv1"><label for="m4-cv1">Reconstruir la cronología 2021–2026 completa (hostels, cerros de esquí, free tours, stand up) sin esconderla como "hueco"</label></li>
+      <li><input type="checkbox" id="m4-cv2"><label for="m4-cv2">Reformular cada experiencia en términos de habilidades transferibles (no solo tareas)</label></li>
+      <li><input type="checkbox" id="m4-cv3"><label for="m4-cv3">Agregar un resumen/perfil arriba que explique la reconversión como una elección, no como algo que pasó</label></li>
+      <li><input type="checkbox" id="m4-cv4"><label for="m4-cv4">Adaptar el CV a la ruta elegida (versión 1, versión 2 si hay dos rutas)</label></li>
+    </ul>
+
+    <h3 class="sub">LinkedIn</h3>
+    <ul class="checklist" data-group="m4b">
+      <li><input type="checkbox" id="m4-li1"><label for="m4-li1">Actualizar el headline (hoy dice solo "Lawyer" — no refleja nada de los últimos 5 años)</label></li>
+      <li><input type="checkbox" id="m4-li2"><label for="m4-li2">Escribir el "Acerca de" contando la reconversión como historia</label></li>
+      <li><input type="checkbox" id="m4-li3"><label for="m4-li3">Agregar las experiencias de turismo/hostels/stand up como experiencia real</label></li>
+      <li><input type="checkbox" id="m4-li4"><label for="m4-li4">Agregar skills: storytelling, public speaking, atención al cliente, multilingüe, adaptabilidad</label></li>
+      <li><input type="checkbox" id="m4-li5"><label for="m4-li5">Pedir 3-5 recomendaciones a excompañeros, jefes de hostels/tours o compañeros de stand up</label></li>
+    </ul>
+
+    <h3 class="sub">Contactos</h3>
+    <ul class="checklist" data-group="m4c">
+      <li><input type="checkbox" id="m4-net1"><label for="m4-net1">Conectar con reclutadores de travel-tech (según dónde termine viviendo)</label></li>
+      <li><input type="checkbox" id="m4-net2"><label for="m4-net2">Unirse a grupos de nómades digitales / reconversión de carrera remota</label></li>
+      <li><input type="checkbox" id="m4-net3"><label for="m4-net3">Reconectar con excompañeros de la UNC que estén en roles digitales</label></li>
+    </ul>
+
+    <h3 class="sub">Formación</h3>
+    <ul class="checklist" data-group="m4d">
+      <li><input type="checkbox" id="m4-cur1"><label for="m4-cur1">Elegir 1-2 cursos cortos según la ruta (ej: certificación de Customer Success, curso de ventas SaaS, curso de creación de contenido)</label></li>
+      <li><input type="checkbox" id="m4-cur2"><label for="m4-cur2">Grabar 2-3 videos cortos mostrando oratoria/storytelling como portfolio</label></li>
+    </ul>
+
+    <div class="link-field">
+      <input type="text" id="doc-m4" placeholder="Pegá aquí el link a tu CV, LinkedIn o Doc de este módulo">
+      <button onclick="saveLink('doc-m4')">Guardar</button>
+      <a class="btn secondary" id="open-m4" href="#" target="_blank">Abrir</a>
+    </div>
+  </section>
+
+  <!-- MODULE 5 -->
+  <section class="module" id="m5">
+    <span class="module-tag sans">Módulo 5 · en la sesión con Cande</span>
+    <h2>Seguimiento</h2>
+    <p class="module-intro">Este proceso funciona mejor con revisiones periódicas, no solo completándolo una vez. La barra de progreso de arriba se guarda sola en este navegador.</p>
+    <ul class="checklist" data-group="m5">
+      <li><input type="checkbox" id="m5-1"><label for="m5-1">Agendé una charla de seguimiento con Cande en 2 semanas</label></li>
+      <li><input type="checkbox" id="m5-2"><label for="m5-2">Compartí este link con al menos una persona de confianza para que me dé feedback</label></li>
+      <li><input type="checkbox" id="m5-3"><label for="m5-3">Elegí una fecha límite realista para tener el CV y LinkedIn actualizados</label></li>
+    </ul>
+    <div class="callout">Este proceso no busca una respuesta única y definitiva — busca reducir la niebla lo suficiente como para dar el próximo paso concreto. Está bien si cambia sobre la marcha.</div>
+
+    <h3 class="sub">Compartir tu avance con Cande</h3>
+    <p class="module-intro" style="margin-bottom:10px;">Todo lo que marcás y escribís queda guardado en este navegador — no le llega a nadie automáticamente. Generá un resumen y enviáselo cuando quieras.</p>
+    <div class="link-field" style="margin-top:0;">
+      <button onclick="buildSummary()">Generar resumen actualizado</button>
+      <button class="secondary" onclick="copySummary()">Copiar resumen</button>
+      <a class="btn" id="mailto-btn" href="#" onclick="return sendSummaryByEmail()">Enviar por email a Cande</a>
+    </div>
+    <textarea id="summary-box" readonly placeholder="Tocá 'Generar resumen actualizado' para armar el texto que le vas a compartir a Cande."></textarea>
+    <p class="link-note" id="copy-feedback"></p>
+  </section>
+
+  <footer>
+    <p>Hecho con cariño para este momento de tu camino. 🧭</p>
+    <button class="reset-btn" onclick="resetAll()">Reiniciar todo el progreso</button>
+  </footer>
+</div>
+
+<script>
+  const ids = [
+    'm1-skill1','m1-skill2','m1-skill3','m1-skill4','m1-skill5','m1-skill6','m1-skill7','m1-skill8',
+    'm1-act1','m1-act2','m1-act3',
+    'm2-act1','m2-act2','m2-act3',
+    'm3-act1','m3-act2','m3-act3','m3-act4',
+    'm4-cv1','m4-cv2','m4-cv3','m4-cv4',
+    'm4-li1','m4-li2','m4-li3','m4-li4','m4-li5',
+    'm4-net1','m4-net2','m4-net3',
+    'm4-cur1','m4-cur2',
+    'm5-1','m5-2','m5-3'
+  ];
+  const textareas = ['ik-love','ik-good','ik-needs','ik-paid'];
+  const docLinks = ['doc-m1','doc-m2','doc-m3','doc-m4'];
+
+  function updateProgress(){
+    let checked = 0;
+    ids.forEach(id => { if(document.getElementById(id).checked) checked++; });
+    const pct = Math.round((checked/ids.length)*100);
+    document.getElementById('barInner').style.width = pct + '%';
+    document.getElementById('pctText').textContent = pct + '%';
+  }
+
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    const saved = localStorage.getItem('brujula_' + id);
+    if(saved === 'true') el.checked = true;
+    el.addEventListener('change', () => {
+      localStorage.setItem('brujula_' + id, el.checked);
+      const label = el.nextElementSibling;
+      if(el.checked) label.classList.add('checked-text'); else label.classList.remove('checked-text');
+      updateProgress();
+    });
+    if(el.checked){ el.nextElementSibling.classList.add('checked-text'); }
+  });
+
+  textareas.forEach(id => {
+    const el = document.getElementById(id);
+    const saved = localStorage.getItem('brujula_' + id);
+    if(saved) el.value = saved;
+    el.addEventListener('input', () => localStorage.setItem('brujula_' + id, el.value));
+  });
+
+  function saveLink(id){
+    const val = document.getElementById(id).value.trim();
+    localStorage.setItem('brujula_' + id, val);
+    applyLink(id);
+  }
+  function applyLink(id){
+    const val = localStorage.getItem('brujula_' + id) || '';
+    document.getElementById(id).value = val;
+    const openId = 'open-' + id.replace('doc-','');
+    const a = document.getElementById(openId);
+    if(a){ a.href = val || '#'; }
+  }
+  docLinks.forEach(applyLink);
+
+  function resetAll(){
+    if(confirm('¿Seguro que querés borrar todo el progreso guardado en este navegador?')){
+      Object.keys(localStorage).filter(k => k.startsWith('brujula_')).forEach(k => localStorage.removeItem(k));
+      location.reload();
+    }
+  }
+
+  const moduleTitles = {
+    m1:'Quién sos hoy',
+    m2:'Tu Ikigai',
+    m3:'Cómo calzás en el mercado digital',
+    m4:'Gaps y plan de acción',
+    m5:'Seguimiento'
+  };
+  const docMap = {m1:'doc-m1', m2:'doc-m2', m3:'doc-m3', m4:'doc-m4'};
+
+  function currentPct(){
+    let checked = 0;
+    ids.forEach(id => { if(document.getElementById(id).checked) checked++; });
+    return Math.round((checked/ids.length)*100);
+  }
+
+  function buildSummary(){
+    const lines = [];
+    lines.push('BRÚJULA VOCACIONAL — AVANCE DE AGUS');
+    lines.push(new Date().toLocaleDateString('es-AR'));
+    lines.push('Progreso general: ' + currentPct() + '%');
+    lines.push('');
+    Object.keys(moduleTitles).forEach(prefix => {
+      lines.push('— ' + moduleTitles[prefix].toUpperCase() + ' —');
+      if(prefix === 'm2'){
+        lines.push('Lo que ama: ' + (document.getElementById('ik-love').value.trim() || '(sin completar)'));
+        lines.push('En lo que es bueno: ' + (document.getElementById('ik-good').value.trim() || '(sin completar)'));
+        lines.push('Lo que el mundo necesita: ' + (document.getElementById('ik-needs').value.trim() || '(sin completar)'));
+        lines.push('Por lo que le pueden pagar: ' + (document.getElementById('ik-paid').value.trim() || '(sin completar)'));
+      }
+      ids.filter(id => id.startsWith(prefix + '-')).forEach(id => {
+        const el = document.getElementById(id);
+        const label = el.nextElementSibling.textContent.trim();
+        lines.push((el.checked ? '[x] ' : '[ ] ') + label);
+      });
+      if(docMap[prefix]){
+        const link = document.getElementById(docMap[prefix]).value.trim();
+        if(link) lines.push('Doc: ' + link);
+      }
+      lines.push('');
+    });
+    const text = lines.join('\n');
+    document.getElementById('summary-box').value = text;
+    document.getElementById('copy-feedback').textContent = '';
+    return text;
+  }
+
+  function copySummary(){
+    const text = document.getElementById('summary-box').value || buildSummary();
+    const feedback = document.getElementById('copy-feedback');
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(() => {
+        feedback.textContent = 'Copiado. Pegalo donde quieras (WhatsApp, email, lo que sea).';
+      }).catch(() => { feedback.textContent = 'No se pudo copiar automático — seleccioná el texto y copialo manualmente.'; });
+    } else {
+      const box = document.getElementById('summary-box');
+      box.select();
+      document.execCommand('copy');
+      feedback.textContent = 'Copiado. Pegalo donde quieras (WhatsApp, email, lo que sea).';
+    }
+  }
+
+  function sendSummaryByEmail(){
+    const text = document.getElementById('summary-box').value || buildSummary();
+    const subject = encodeURIComponent('Avance de Agus — Brújula Vocacional');
+    const body = encodeURIComponent(text.length > 1800 ? text.slice(0, 1800) + '\n\n(resumen recortado por longitud — copialo completo con el botón "Copiar resumen" si hace falta)' : text);
+    window.location.href = 'mailto:canderivetti@kodohr.com?subject=' + subject + '&body=' + body;
+    return false;
+  }
+
+  updateProgress();
+</script>
+
+</body>
+</html>
